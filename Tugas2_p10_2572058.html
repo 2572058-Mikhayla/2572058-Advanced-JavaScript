@@ -1,0 +1,182 @@
+<!--2572058-Mikhayla Keisha Aurelia-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konverter-2572058</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        h1{
+            margin-bottom: 20px;
+        }
+
+        div{
+            margin-bottom: 15px;
+        }
+
+        input, select{
+            padding: 8px;
+            width: 250px;
+        }
+
+        button{
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        #result{
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .error{
+            color: red;
+            font-size: 14px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+    <h1>Konverter Mata Uang</h1>
+    <div>
+        <label for="jumlah">Jumlah Uang</label><br>
+        <input type="number" id="jumlah">
+        <span class="error" id="error-jumlah"></span>
+    </div>
+    <div>
+        <label for="dari">Dari Mata Uang</label><br>
+        <select id="dari"></select>
+    </div>
+    <div>
+        <button id="btn-swap" onclick="tukarMataUang()">
+            Tukar
+        </button>
+    </div>
+    <div>
+        <label for="ke">Ke Mata Uang</label><br>
+        <select id="ke"></select>
+    </div>
+    <button id="btn-convert" onclick="konversi()">
+        Konversi
+    </button>
+    <div id="result"></div>
+    <p id="rate-note"></p>
+    <script>
+        const dataMataUang = [
+            { kode: "USD", nama: "Dollar Amerika", nilai: 1 },
+            { kode: "IDR", nama: "Rupiah Indonesia", nilai: 16500 },
+            { kode: "EUR", nama: "Euro", nilai: 18500 / 16500 }
+        ];
+        const jumlahInput = document.getElementById('jumlah');
+        const dariSelect = document.getElementById('dari');
+        const keSelect = document.getElementById('ke');
+        const resultDiv = document.getElementById('result');
+        const errorJumlah = document.getElementById('error-jumlah');
+        const rateNote = document.getElementById('rate-note');
+
+
+
+        function inisialisasi(){
+
+        for(let i = 0; i < dataMataUang.length; i++){
+
+            const optionDari = document.createElement('option');
+            optionDari.value = dataMataUang[i].kode;
+            optionDari.innerHTML =
+            dataMataUang[i].kode + " - " +
+            dataMataUang[i].nama;
+            dariSelect.appendChild(optionDari);
+            const optionKe = document.createElement('option');
+            optionKe.value = dataMataUang[i].kode;
+            optionKe.innerHTML =
+            dataMataUang[i].kode + " - " +
+            dataMataUang[i].nama;
+            keSelect.appendChild(optionKe);
+
+        }
+
+            dariSelect.value = "USD";
+            keSelect.value = "IDR";
+
+    }
+        
+    
+
+
+
+        document.addEventListener('DOMContentLoaded', inisialisasi);
+        function tukarMataUang(){
+            const tmp = dariSelect.value;
+            dariSelect.value = keSelect.value;
+            keSelect.value = tmp;
+        }
+
+
+
+        function validasi(){
+            const jumlah = jumlahInput.value;
+            if(jumlah === '' || jumlah < 0){
+                errorJumlah.textContent = 'Jumlah uang tidak valid';
+                return false;
+            }
+
+            errorJumlah.textContent = '';
+            return true;
+        }
+
+
+
+        function konversi(){
+
+        if(validasi() == false){
+            return;
+        }
+
+        const jumlah = parseFloat(jumlahInput.value);
+        const kodeDari = dariSelect.value;
+        const kodeKe = keSelect.value;
+
+        let nilaiDari;
+        let nilaiKe;
+
+        for(let i = 0; i < dataMataUang.length; i++){
+
+            if(dataMataUang[i].kode == kodeDari){
+                nilaiDari = dataMataUang[i].nilai;
+            }
+
+            if(dataMataUang[i].kode == kodeKe){
+                nilaiKe = dataMataUang[i].nilai;
+            }
+
+        }
+
+        const jumlahDalamUSD = jumlah / nilaiDari;
+        const hasil = jumlahDalamUSD * nilaiKe;
+
+            resultDiv.innerHTML =
+            jumlah.toLocaleString() + "" +
+            kodeDari + " = " +
+            hasil.toLocaleString() + "" +
+            kodeKe;
+
+            rateNote.innerHTML =
+            "1 " + kodeDari + " = " +
+            (nilaiKe / nilaiDari).toFixed(2) +
+            "" + kodeKe;
+
+}
+    </script>
+</body>
+</html>
+</body>
+</html>
